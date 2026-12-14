@@ -30,14 +30,15 @@ const AIChat: React.FC = () => {
   const handleSend = async () => {
     if (!inputValue.trim()) return;
 
-    const userMsg: ChatMessage = { role: 'user', text: inputValue, timestamp: new Date() };
+    const text = inputValue;
+    const userMsg: ChatMessage = { role: 'user', text, timestamp: new Date() };
     setMessages(prev => [...prev, userMsg]);
     setInputValue('');
     setIsLoading(true);
 
-    const responseText = await generateChatResponse(inputValue, language);
-    
-    const aiMsg: ChatMessage = { role: 'model', text: responseText, timestamp: new Date() };
+    const responseText = await generateChatResponse(text, language);
+
+    const aiMsg: ChatMessage = { role: 'model', text: responseText ?? t.aiChat.error, timestamp: new Date() };
     setMessages(prev => [...prev, aiMsg]);
     setIsLoading(false);
   };

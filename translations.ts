@@ -42,6 +42,8 @@ export const translations = {
       emailPlaceholder: "Your Email",
       messagePlaceholder: "Your Message",
       sendButton: "Send Message",
+      mailSubject: "Portfolio contact from",
+      mailHint: "Opens your email app with your message ready to send.",
     },
     aiChat: {
         greeting: "Hi! I'm Feller's AI assistant. Ask me anything about his skills, experience, or projects!",
@@ -95,6 +97,8 @@ export const translations = {
       emailPlaceholder: "Votre Email",
       messagePlaceholder: "Votre Message",
       sendButton: "Envoyer le message",
+      mailSubject: "Contact portfolio de",
+      mailHint: "Ouvre votre messagerie avec le message prêt à être envoyé.",
     },
     aiChat: {
         greeting: "Salut ! Je suis l'assistant IA de Feller. Posez-moi des questions sur ses compétences, son expérience ou ses projets !",

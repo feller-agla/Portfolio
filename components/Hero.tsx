@@ -54,7 +54,7 @@ const Hero: React.FC = () => {
               </a>
 
               <a 
-                href="public/CV_Feller_Agla.pdf"
+                href="/CV_Feller_Agla.pdf"
                 download="Feller_AGLA_CV.pdf"
                 className="w-full sm:w-auto px-6 sm:px-8 py-3 rounded-lg border border-cyber-accent/50 hover:bg-cyber-accent/10 text-cyber-accent font-medium transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
               >

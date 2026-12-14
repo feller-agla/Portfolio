@@ -2,8 +2,8 @@ import { ExperienceItem, Project, Skill, SocialLink } from './types';
 
 export const PROFILE = {
   name: "Feller AGLA",
-  email: "feller.agla@epitech.eu",
-  phone: "01 46 16 86 41",
+  email: "albericagla@yahoo.com",
+  phone: "07 46 13 86 48",
   location: "Cotonou, Benin",
   en: {
     title: "Bachelor in Computer Science Expertise",
@@ -11,7 +11,7 @@ export const PROFILE = {
     bio: "Passionate about cybersecurity, I possess deep knowledge in C, C++, Haskell, and Python programming languages. I combine system expertise with modern web development mastery (React/Next.js) to create robust and secure solutions.",
     cvText: `
       Feller AGLA. Bachelor in Computer Science Expertise.
-      Email: feller.agla@epitech.eu. Phone: 01 46 16 86 41. Address: Rue 2164, Cotonou.
+      Email: albericagla@yahoo.com. Phone: 07 46 13 86 48. Address: Rue 2164, Cotonou.
       
       Profile: Passionate about cybersecurity, I possess knowledge in C, C++, Haskell, and Python programming languages. I am looking for an academic internship.
       
@@ -42,7 +42,7 @@ export const PROFILE = {
     bio: "Passionné de cybersécurité, je possède des connaissances approfondies en langages de programmation C, C++, Haskell et Python. Je combine une expertise système avec une maîtrise du développement web moderne (React/Next.js) pour créer des solutions robustes et sécurisées.",
     cvText: `
       Feller AGLA. Bachelor en expertise informatique.
-      Email: feller.agla@epitech.eu. Phone: 01 46 16 86 41. Address: Rue 2164, Cotonou.
+      Email: albericagla@yahoo.com. Phone: 07 46 13 86 48. Address: Rue 2164, Cotonou.
       
       Profil: Passionné de cybersécurité je possède des connaissances en langages de programmation C, C++, Haskell et Python. Je souhaite faire mon stage académique au sein de votre entreprise.
       
@@ -155,14 +155,13 @@ export const EXPERIENCE = {
   ]
 };
 
-export const PROJECTS = {
+export const PROJECTS: Record<'en' | 'fr', Project[]> = {
   en: [
     {
       id: "proj-1",
       title: "JEB Platform",
       description: "SaaS startup incubation platform with role management, filterable catalog, and bilingual interface.",
       technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
-      imageUrl: "https://picsum.photos/800/600?random=1",
       type: "web"
     },
     {
@@ -170,7 +169,6 @@ export const PROJECTS = {
       title: "Unix Shell Interpreter",
       description: "Complete design of a Unix command interpreter (Minishell) in C respecting POSIX standards.",
       technologies: ["C", "Unix", "Syscalls", "Process Management"],
-      imageUrl: "https://picsum.photos/800/600?random=2",
       type: "system"
     },
     {
@@ -178,7 +176,6 @@ export const PROJECTS = {
       title: "Arcade Engine",
       description: "Architecture of a modular game engine in C++ with dynamic loading of graphics libraries.",
       technologies: ["C++", "Design Patterns", "Shared Libraries"],
-      imageUrl: "https://picsum.photos/800/600?random=3",
       type: "system"
     },
     {
@@ -186,7 +183,6 @@ export const PROJECTS = {
       title: "Haskell Image Compressor",
       description: "Image compression algorithm implemented in pure functional programming.",
       technologies: ["Haskell", "Algorithms", "Functional Programming"],
-      imageUrl: "https://picsum.photos/800/600?random=4",
       type: "system"
     },
     {
@@ -194,7 +190,6 @@ export const PROJECTS = {
       title: "Server Vulnerability Tests",
       description: "Realization of CTF challenges and security audit via Burp Suite.",
       technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
-      imageUrl: "https://picsum.photos/800/600?random=5",
       type: "security"
     }
   ],
@@ -204,7 +199,6 @@ export const PROJECTS = {
       title: "JEB Platform",
       description: "Plateforme SaaS d'incubation de startups avec gestion de rôles, catalogue filtrable et interface bilingue.",
       technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
-      imageUrl: "https://picsum.photos/800/600?random=1",
       type: "web"
     },
     {
@@ -212,7 +206,6 @@ export const PROJECTS = {
       title: "Unix Shell Interpreter",
       description: "Conception complète d'un interpréteur de commande Unix (Minishell) en C respectant les standards POSIX.",
       technologies: ["C", "Unix", "Syscalls", "Process Management"],
-      imageUrl: "https://picsum.photos/800/600?random=2",
       type: "system"
     },
     {
@@ -220,7 +213,6 @@ export const PROJECTS = {
       title: "Arcade Engine",
       description: "Architecture d'un moteur de jeu modulaire en C++ avec chargement dynamique de bibliothèques graphiques.",
       technologies: ["C++", "Design Patterns", "Shared Libraries"],
-      imageUrl: "https://picsum.photos/800/600?random=3",
       type: "system"
     },
     {
@@ -228,7 +220,6 @@ export const PROJECTS = {
       title: "Haskell Image Compressor",
       description: "Algorithme de compression d'image implémenté en programmation fonctionnelle pure.",
       technologies: ["Haskell", "Algorithms", "Functional Programming"],
-      imageUrl: "https://picsum.photos/800/600?random=4",
       type: "system"
     },
     {
@@ -236,7 +227,6 @@ export const PROJECTS = {
       title: "Server Vulnerability Tests",
       description: "Réalisation de challenges CTF et audit de sécurité via Burp Suite.",
       technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
-      imageUrl: "https://picsum.photos/800/600?random=5",
       type: "security"
     }
   ]
@@ -245,5 +235,5 @@ export const PROJECTS = {
 export const SOCIALS: SocialLink[] = [
   { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla-148087303", icon: "linkedin" },
   { platform: "GitHub", url: "https://github.com/felleragla", icon: "github" },
-  { platform: "Email", url: "mailto:feller.agla@epitech.eu", icon: "mail" }
+  { platform: "Email", url: "mailto:albericagla@yahoo.com", icon: "mail" }
 ];

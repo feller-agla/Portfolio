@@ -19,8 +19,12 @@ export interface Project {
   title: string;
   description: string;
   technologies: string[];
-  imageUrl: string;
-  link?: string;
+  /** Optional screenshot (e.g. "/projects/jeb.png" in public/). A themed placeholder is shown otherwise. */
+  imageUrl?: string;
+  /** Source code link (GitHub…). The "Code" button is hidden when absent. */
+  repoUrl?: string;
+  /** Live demo link. The "Demo" button is hidden when absent. */
+  demoUrl?: string;
   type: 'web' | 'security' | 'system';
 }
 

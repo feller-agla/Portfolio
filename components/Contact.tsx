@@ -1,10 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 
 const Contact: React.FC = () => {
   const { t } = useLanguage();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  // No backend needed: open the visitor's mail client with the message prefilled.
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = `${t.contact.mailSubject} ${name.trim()}`;
+    const body = `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`;
+    window.location.href =
+      `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   return (
     <section id="contact" className="py-20 bg-slate-900/50">
@@ -57,22 +69,37 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form */}
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input 
-                type="text" 
+              <input
+                type="text"
+                name="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder={t.contact.namePlaceholder}
+                aria-label={t.contact.namePlaceholder}
                 className="bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyber-secondary/50 transition-colors"
               />
-              <input 
-                type="email" 
+              <input
+                type="email"
+                name="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.contact.emailPlaceholder}
+                aria-label={t.contact.emailPlaceholder}
                 className="bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyber-secondary/50 transition-colors"
               />
             </div>
-            <textarea 
+            <textarea
               rows={4}
+              name="message"
+              required
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               placeholder={t.contact.messagePlaceholder}
+              aria-label={t.contact.messagePlaceholder}
               className="w-full bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyber-secondary/50 transition-colors"
             ></textarea>
             <button 
@@ -82,6 +109,7 @@ const Contact: React.FC = () => {
               <Send size={18} />
               {t.contact.sendButton}
             </button>
+            <p className="text-xs text-center text-gray-500">{t.contact.mailHint}</p>
           </form>
         </div>
       </div>
