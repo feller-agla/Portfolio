@@ -131,3 +131,5 @@ temp/
 *.njsproj
 *.sln
 *.sw?
+# Vite cache
+.vite/

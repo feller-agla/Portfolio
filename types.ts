@@ -1,7 +1,8 @@
 export interface Skill {
   name: string;
   category: 'frontend' | 'backend' | 'security' | 'tools';
-  level: number;
+  /** Ids of the projects (see PROJECTS) where this skill was used. */
+  usedIn: string[];
 }
 
 export interface ExperienceItem {
@@ -19,9 +20,15 @@ export interface Project {
   title: string;
   description: string;
   technologies: string[];
-  imageUrl: string;
-  link?: string;
+  /** Optional screenshot (e.g. "/projects/jeb.png" in public/). A themed placeholder is shown otherwise. */
+  imageUrl?: string;
+  /** Source code link (GitHub…). The "Code" button is hidden when absent. */
+  repoUrl?: string;
+  /** Live demo link. The "Demo" button is hidden when absent. */
+  demoUrl?: string;
   type: 'web' | 'security' | 'system';
+  /** Symbol shown in the hover preview when there is no imageUrl. */
+  glyph: string;
 }
 
 export interface SocialLink {

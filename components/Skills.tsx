@@ -1,59 +1,53 @@
 import React from 'react';
-import { SKILLS } from '../constants';
+import { ArrowDownRight } from 'lucide-react';
+import { PROJECTS, SKILLS } from '../constants';
+import { Skill } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import BentoCard from './ui/BentoCard';
+import SectionHeading from './ui/SectionHeading';
 
 const Skills: React.FC = () => {
-  const { t } = useLanguage();
-  const categories = Array.from(new Set(SKILLS.map(s => s.category)));
+  const { t, language } = useLanguage();
 
-  const getCategoryLabel = (cat: string) => {
-    switch(cat) {
-      case 'frontend': return t.skills.categories.frontend;
-      case 'backend': return t.skills.categories.backend;
-      case 'security': return t.skills.categories.security;
-      default: return t.skills.categories.others;
-    }
-  };
+  const groups: { category: Skill['category']; label: string; glyph: string; span: string }[] = [
+    { category: 'frontend', label: t.skills.categories.frontend, glyph: '{}', span: 'lg:col-span-6' },
+    { category: 'backend', label: t.skills.categories.backend, glyph: 'λ', span: 'lg:col-span-6' },
+    { category: 'security', label: t.skills.categories.security, glyph: '#', span: 'lg:col-span-7' },
+    { category: 'tools', label: t.skills.categories.others, glyph: '>_', span: 'lg:col-span-5' },
+  ];
 
   return (
-    <section id="skills" className="py-20 relative bg-slate-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            <span className="text-cyber-secondary">&lt;</span>
-            {t.skills.title}
-            <span className="text-cyber-secondary">/&gt;</span>
-          </h2>
-          <p className="text-gray-400">
-            {t.skills.subtitle}
-          </p>
-          <div className="h-1 w-20 bg-cyber-secondary mx-auto rounded-full"></div>
-        </div>
+    <section id="skills" className="px-4 py-20 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="02" title={t.skills.title} subtitle={t.skills.subtitle} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {categories.map((category) => (
-            <div key={category} className="glass-panel p-6 rounded-xl hover:border-cyber-secondary/30 transition-all duration-300 group">
-              <h3 className="text-xl font-mono font-bold text-cyber-secondary mb-6 capitalize group-hover:text-white transition-colors">
-                {getCategoryLabel(category)}
-              </h3>
-              
-              <div className="space-y-6">
-                {SKILLS.filter(s => s.category === category).map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-300">{skill.name}</span>
-                      <span className="text-xs font-mono text-gray-500">{skill.level}%</span>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {groups.map(({ category, label, glyph, span }, i) => (
+            <BentoCard key={category} delay={(i % 2) * 120} className={`skill-card p-7 sm:p-9 ${span}`}>
+              <span aria-hidden="true" className="skill-glyph">{glyph}</span>
+              <h3 className="relative text-base text-sand">{label}</h3>
+              <ul className="relative mt-6 space-y-5">
+                {SKILLS.filter((skill) => skill.category === category).map((skill) => (
+                  <li key={skill.name}>
+                    <p className="font-display text-2xl font-bold tracking-tight text-cream sm:text-4xl">{skill.name}</p>
+                    <div className="mt-2 flex flex-wrap gap-2 empty:hidden">
+                      {PROJECTS[language]
+                        .filter((project) => skill.usedIn.includes(project.id))
+                        .map((project) => (
+                          <a
+                            key={project.id}
+                            href={`#${project.id}`}
+                            className="inline-flex items-center gap-1 rounded-full border border-accent/50 px-3 py-1.5 text-sm text-accent transition-colors hover:bg-accent hover:text-ink"
+                          >
+                            {project.title}
+                            <ArrowDownRight size={14} />
+                          </a>
+                        ))}
                     </div>
-                    <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                      <div 
-                        className="h-full bg-gradient-to-r from-cyber-secondary to-cyber-primary rounded-full transform origin-left transition-transform duration-1000 ease-out"
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </BentoCard>
           ))}
         </div>
       </div>

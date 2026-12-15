@@ -1,73 +1,68 @@
 import React from 'react';
-import { Briefcase, GraduationCap, Calendar, MapPin } from 'lucide-react';
+import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { EXPERIENCE } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollProgress } from '../hooks/useScrollProgress';
+import BentoCard from './ui/BentoCard';
+import SectionHeading from './ui/SectionHeading';
 
 const Experience: React.FC = () => {
   const { t, language } = useLanguage();
   const experience = EXPERIENCE[language];
+  const ref = useScrollProgress<HTMLOListElement>(0.7, 0.6);
 
   return (
-    <section id="experience" className="py-20 bg-slate-950 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            <span className="text-cyber-secondary">&lt;</span>
-            {t.experience.title}
-            <span className="text-cyber-secondary">/&gt;</span>
-          </h2>
-          <p className="text-gray-400">
-            {t.experience.subtitle}
-          </p>
-        </div>
+    <section id="experience" className="px-4 py-20 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="04" title={t.experience.title} subtitle={t.experience.subtitle} />
 
-        <div className="space-y-12">
-          {experience.map((item, index) => (
-            <div key={item.id} className="relative pl-8 sm:pl-0">
-              {/* Timeline Line */}
-              <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2"></div>
-              
-              <div className={`flex flex-col sm:flex-row items-start gap-8 ${index % 2 === 0 ? 'sm:flex-row-reverse' : ''}`}>
-                
-                {/* Timeline Dot */}
-                <div className="absolute left-0 sm:left-1/2 w-4 h-4 rounded-full bg-cyber-secondary border-4 border-slate-950 -translate-x-[5px] sm:-translate-x-1/2 mt-1.5 z-10 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+        <ol ref={ref} className="relative ml-3 sm:ml-4 space-y-4 pl-7 sm:pl-10">
+          {/* Timeline line, drawn by the scroll */}
+          <li aria-hidden="true" className="timeline-line" />
+          {experience.map((item, i) => {
+            const isWork = item.type === 'work';
+            const Icon = isWork ? Briefcase : GraduationCap;
+            return (
+              <li key={item.id} className="relative">
+                {/* Timeline node */}
+                <span className="absolute -left-7 sm:-left-10 top-7 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink">
+                  <Icon size={15} />
+                </span>
 
-                {/* Content */}
-                <div className="w-full sm:w-1/2">
-                  <div className={`bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-cyber-secondary/30 transition-colors ${index % 2 === 0 ? 'sm:text-left' : 'sm:text-right'}`}>
-                    <div className={`flex items-center gap-2 mb-2 ${index % 2 === 0 ? 'sm:justify-start' : 'sm:justify-end'}`}>
-                      <span className="px-3 py-1 rounded-full bg-cyber-primary/10 text-cyber-primary text-xs font-mono border border-cyber-primary/20">
-                        {item.period}
-                      </span>
-                    </div>
-                    
-                    <h3 className="text-xl font-bold text-white mb-1">{item.title}</h3>
-                    <div className={`flex items-center gap-2 text-cyber-secondary mb-4 ${index % 2 === 0 ? 'sm:justify-start' : 'sm:justify-end'}`}>
-                      {item.type === 'work' ? <Briefcase size={16} /> : <GraduationCap size={16} />}
-                      <span className="font-medium">{item.company}</span>
-                    </div>
-
-                    <ul className={`space-y-2 text-gray-400 text-sm ${index % 2 === 0 ? 'text-left' : 'sm:text-right text-left'}`}>
-                      {item.description.map((desc, i) => (
-                        <li key={i} className="leading-relaxed">
-                          • {desc}
-                        </li>
-                      ))}
-                    </ul>
-                    
-                    <div className={`flex items-center gap-1 text-xs text-gray-500 mt-4 ${index % 2 === 0 ? 'sm:justify-start' : 'sm:justify-end'}`}>
-                      <MapPin size={12} />
-                      {item.location}
-                    </div>
+                <BentoCard delay={i * 100} className="p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className={`px-3 py-1 rounded-full border font-mono text-xs ${
+                      isWork
+                        ? 'border-accent/30 bg-accent/10 text-accent'
+                        : 'border-sand/30 bg-sand/10 text-sand'
+                    }`}>
+                      {isWork ? t.experience.work : t.experience.education}
+                    </span>
+                    <span className="font-mono text-xs text-sand">{item.period}</span>
                   </div>
-                </div>
-                
-                {/* Empty space for the other side */}
-                <div className="hidden sm:block w-1/2"></div>
-              </div>
-            </div>
-          ))}
-        </div>
+
+                  <h3 className="mt-4 font-display text-2xl font-bold text-cream">{item.title}</h3>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cream/80">
+                    <span className="font-medium text-accent">{item.company}</span>
+                    <span className="inline-flex items-center gap-1 text-sand-dim">
+                      <MapPin size={13} />
+                      {item.location}
+                    </span>
+                  </p>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sand">
+                    {item.description.map((desc, j) => (
+                      <li key={j} className="flex gap-3">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        {desc}
+                      </li>
+                    ))}
+                  </ul>
+                </BentoCard>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

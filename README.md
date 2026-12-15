@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Feller AGLA — Portfolio
 
-# Run and deploy your AI Studio app
+Bilingual (FR/EN) cybersecurity-themed portfolio built with React 19, TypeScript, Vite and Tailwind CSS v4, with an AI assistant powered by Google Gemini.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/drive/1SBhme3G2SV7ZGBR5ir13NuK18jyZYTkT
+**Prerequisites:** Node.js 20+
 
-## Run Locally
+1. Install dependencies: `npm install`
+2. Create a `.env.local` file at the project root containing your Gemini key:
+   ```
+   GEMINI_API_KEY=your-key-here
+   ```
+3. Start the dev server: `npm run dev` (http://localhost:3000)
 
-**Prerequisites:**  Node.js
+The site works without a key; only the AI chat will answer with an error message.
 
+## How the AI chat works
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The browser never sees the Gemini key. The chat widget calls `POST /api/chat`:
+
+- in development, a small Vite middleware (`vite.config.ts`) answers it;
+- in production, the serverless function `api/chat.ts` answers it.
+
+Both use the same logic in `server/chat.ts`.
+
+## Deploy (Vercel)
+
+1. Import the repository in Vercel (framework preset: Vite).
+2. Add the environment variable `GEMINI_API_KEY` in the project settings.
+3. Deploy. `api/chat.ts` is picked up automatically as a serverless function.
+
+On a static-only host (GitHub Pages, etc.) the site works but the AI chat needs a backend.
+
+## Editing content
+
+- Profile, skills, projects, experience, socials: `constants.ts`
+- Interface texts (FR/EN): `translations.ts`
+- Projects accept optional `imageUrl` (put images in `public/`), `repoUrl` and `demoUrl`; buttons only show when a link is set.
