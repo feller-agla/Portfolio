@@ -1,119 +1,152 @@
-import React from 'react';
-import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE, SOCIALS } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { useTypewriter } from '../hooks/useTypewriter';
+import HeroCanvas from './three/HeroCanvas';
+import Magnetic from './ui/Magnetic';
+import SplitText from './ui/SplitText';
 
+const SOCIAL_ICONS: Record<string, typeof Github> = {
+  github: Github,
+  linkedin: Linkedin,
+  mail: Mail,
+};
+
+/**
+ * Letters close to the cursor lift and heat up (--near, 0..1 per letter), and the two lines
+ * of the name slide apart while the hero scrolls away (--s, 0..1).
+ */
+const useNameEffects = () => {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = ref.current;
+    if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const letters = Array.from(section.querySelectorAll<HTMLElement>('h1 .split-char'));
+    let frame = 0;
+    let x = -9999;
+    let y = -9999;
+
+    const update = () => {
+      frame = 0;
+      section.style.setProperty('--s', Math.min(window.scrollY / window.innerHeight, 1).toFixed(4));
+      const boxes = letters.map((letter) => letter.getBoundingClientRect());
+      boxes.forEach((box, i) => {
+        const distance = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2));
+        const near = Math.max(1 - distance / (box.height * 1.15), 0);
+        letters[i].style.setProperty('--near', near.toFixed(3));
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      x = e.clientX;
+      y = e.clientY;
+      schedule();
+    };
+    const onLeave = () => {
+      x = y = -9999;
+      schedule();
+    };
+    update();
+    section.addEventListener('pointermove', onMove);
+    section.addEventListener('pointerleave', onLeave);
+    window.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      section.removeEventListener('pointermove', onMove);
+      section.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('scroll', schedule);
+    };
+  }, []);
+
+  return ref;
+};
+
+/** Full-screen opener: giant interactive name over a WebGL scene of floating symbols. */
 const Hero: React.FC = () => {
-  const { t, language } = useLanguage();
-  const profile = PROFILE[language];
+  const { t } = useLanguage();
+  const role = useTypewriter(t.hero.roles);
+  const ref = useNameEffects();
+  const [firstName, ...rest] = PROFILE.name.split(' ');
+  const lastName = rest.join(' ');
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 md:pt-0">
-      {/* Background gradients */}
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 md:w-96 md:h-96 bg-cyber-secondary/20 rounded-full blur-3xl -z-10 animate-pulse-fast"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 md:w-96 md:h-96 bg-cyber-accent/20 rounded-full blur-3xl -z-10"></div>
+    <section
+      id="hero"
+      ref={ref}
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-4"
+    >
+      <div aria-hidden="true" className="curtain" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 md:gap-12">
-          
-          {/* Left Column: Text Content */}
-          <div className="flex-1 text-center md:text-left w-full">
-            <div className="inline-block mb-4 px-4 py-1 rounded-full border border-cyber-secondary/30 bg-cyber-secondary/10 text-cyber-secondary font-mono text-xs md:text-sm">
-              {t.hero.welcome}
-            </div>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4 md:mb-6 tracking-tight leading-tight">
-              {t.hero.greeting} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-secondary to-cyber-primary">
-                {PROFILE.name}
-              </span>
-            </h1>
-            
-            <h2 className="text-xl sm:text-2xl md:text-3xl text-gray-400 mb-6 md:mb-8 font-light min-h-[3rem] md:h-12">
-              {profile.subtitle}
-            </h2>
-            
-            <p className="max-w-2xl text-base sm:text-lg text-gray-300 mb-8 md:mb-10 leading-relaxed mx-auto md:mx-0">
-              {profile.bio}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-              <a 
-                href="#projects"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 rounded-lg bg-cyber-secondary hover:bg-emerald-400 text-slate-900 font-bold transition-all flex items-center justify-center gap-2 group text-sm sm:text-base"
-              >
-                {t.hero.viewProjects}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              
-              <a 
-                href="#contact"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 rounded-lg border border-white/20 hover:border-white/50 hover:bg-white/5 text-white font-medium transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-              >
-                {t.hero.contactMe}
-              </a>
+      <HeroCanvas className="pointer-events-none absolute inset-0" />
 
-              <a 
-                href="/CV_Feller_Agla.pdf"
-                download="Feller_AGLA_CV.pdf"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 rounded-lg border border-cyber-accent/50 hover:bg-cyber-accent/10 text-cyber-accent font-medium transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-              >
-                {t.hero.downloadCV}
-                <Download className="w-4 h-4" />
-              </a>
-            </div>
+      <div className="relative z-10 flex flex-col items-center text-center">
+        <p className="hero-late text-base text-cream sm:text-lg">{t.hero.greeting}</p>
 
-             {/* Socials quick access */}
-             <div className="flex gap-4 mt-8 justify-center md:justify-start">
-              {SOCIALS.map((social) => (
+        <h1 className="mt-2 font-display text-[23vw] font-bold uppercase leading-[0.84] tracking-[-0.02em] text-cream sm:text-[min(16vw,34svh)]">
+          <SplitText text={firstName} className="hero-line hero-line-first in" />
+          <span className="sr-only"> </span>
+          <SplitText text={lastName} className="hero-line hero-line-last in" />
+        </h1>
+
+        <p
+          className="hero-late mt-7 min-h-[1.4em] font-display text-xl font-medium text-cream sm:text-3xl"
+          aria-label={t.hero.roles.join(', ')}
+        >
+          <span aria-hidden="true">{role}</span>
+          <span aria-hidden="true" className="ml-1 inline-block h-[0.95em] w-[0.12em] translate-y-[0.12em] bg-accent animate-blink" />
+        </p>
+
+        <div className="hero-late mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <Magnetic>
+            <a
+              href="#projects"
+              className="btn-fill group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-ink"
+            >
+              <span>{t.hero.viewProjects}</span>
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.2}>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 border-b border-cream/30 pb-1 text-sm font-medium text-cream transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.hero.contactMe}
+              <ArrowUpRight size={15} />
+            </a>
+          </Magnetic>
+        </div>
+      </div>
+
+      {/* Bottom bar; right padding keeps clear of the floating chat button */}
+      <div className="hero-late absolute inset-x-0 bottom-0 z-10 flex items-center justify-between px-6 pb-6 pr-24 sm:px-10 sm:pb-8 sm:pr-28">
+        <div className="flex gap-2">
+          {SOCIALS.map((social) => {
+            const Icon = SOCIAL_ICONS[social.icon] ?? ArrowUpRight;
+            return (
+              <Magnetic key={social.platform} strength={0.35}>
                 <a
-                  key={social.platform}
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 rounded-full bg-slate-800/50 hover:bg-slate-700 text-gray-400 hover:text-white transition-colors border border-white/10"
                   aria-label={social.platform}
+                  className="block rounded-full border border-cream/20 bg-ink/40 p-3 text-cream transition-colors hover:border-accent hover:bg-accent hover:text-ink"
                 >
-                  {social.icon === 'github' && <Github size={20} />}
-                  {social.icon === 'linkedin' && <Linkedin size={20} />}
-                  {social.icon === 'mail' && <Mail size={20} />} 
+                  <Icon size={17} />
                 </a>
-              ))}
-             </div>
-          </div>
-
-          {/* Right Column: Photo */}
-          <div className="flex-1 flex justify-center md:justify-end relative w-full">
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
-              {/* Decorative Elements */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-cyber-secondary to-cyber-primary rounded-xl opacity-30 group-hover:opacity-50 blur-xl transition-opacity duration-500"></div>
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-secondary to-cyber-primary rounded-xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              {/* Main Image Container */}
-              <div className="relative w-full h-full bg-slate-900 rounded-xl overflow-hidden border border-white/10 transform transition-transform duration-500 group-hover:scale-[1.02] group-hover:-rotate-1">
-                <div className="absolute inset-0 bg-cyber-secondary/10 mix-blend-overlay z-10"></div>
-                <img 
-                  src="/PhotoPro1.png" 
-                  alt={PROFILE.name} 
-                  className="w-full h-full object-cover object-top"
-                />
-                
-                {/* Tech Overlay Lines */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber-secondary to-transparent opacity-50"></div>
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber-primary to-transparent opacity-50"></div>
-              </div>
-
-              {/* Floating Badge */}
-              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-slate-900/90 backdrop-blur-md border border-cyber-secondary/50 p-3 md:p-4 rounded-lg shadow-xl transform transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2">
-                <div className="flex items-center gap-2 md:gap-3">
-                  <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-cyber-secondary animate-pulse"></div>
-                  <span className="text-white font-mono text-xs md:text-sm">Open to Work</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
+              </Magnetic>
+            );
+          })}
         </div>
+        <p className="ml-4 flex items-center gap-2.5 text-sm text-cream">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+          {t.hero.available}
+        </p>
       </div>
     </section>
   );

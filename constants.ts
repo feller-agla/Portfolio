@@ -70,14 +70,14 @@ export const PROFILE = {
 };
 
 export const SKILLS: Skill[] = [
-  { name: "React & Next.js", category: "frontend", level: 90 },
-  { name: "TypeScript", category: "frontend", level: 85 },
-  { name: "Tailwind CSS", category: "frontend", level: 90 },
-  { name: "C & C++", category: "backend", level: 80 },
-  { name: "Haskell", category: "backend", level: 75 },
-  { name: "Python", category: "backend", level: 85 },
-  { name: "Cybersecurity (CTF/Burp)", category: "security", level: 70 },
-  { name: "Unix/Linux", category: "tools", level: 85 },
+  { name: "React & Next.js", category: "frontend", usedIn: ["proj-1"] },
+  { name: "TypeScript", category: "frontend", usedIn: ["proj-1"] },
+  { name: "Tailwind CSS", category: "frontend", usedIn: ["proj-1"] },
+  { name: "C & C++", category: "backend", usedIn: ["proj-2", "proj-3"] },
+  { name: "Haskell", category: "backend", usedIn: ["proj-4"] },
+  { name: "Python", category: "backend", usedIn: [] },
+  { name: "Cybersecurity (CTF/Burp)", category: "security", usedIn: ["proj-5"] },
+  { name: "Unix/Linux", category: "tools", usedIn: ["proj-2"] },
 ];
 
 export const EXPERIENCE = {
@@ -159,6 +159,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
   en: [
     {
       id: "proj-1",
+      glyph: "{ }",
       title: "JEB Platform",
       description: "SaaS startup incubation platform with role management, filterable catalog, and bilingual interface.",
       technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
@@ -166,6 +167,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-2",
+      glyph: ">_",
       title: "Unix Shell Interpreter",
       description: "Complete design of a Unix command interpreter (Minishell) in C respecting POSIX standards.",
       technologies: ["C", "Unix", "Syscalls", "Process Management"],
@@ -173,6 +175,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-3",
+      glyph: "++",
       title: "Arcade Engine",
       description: "Architecture of a modular game engine in C++ with dynamic loading of graphics libraries.",
       technologies: ["C++", "Design Patterns", "Shared Libraries"],
@@ -180,6 +183,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-4",
+      glyph: "λ",
       title: "Haskell Image Compressor",
       description: "Image compression algorithm implemented in pure functional programming.",
       technologies: ["Haskell", "Algorithms", "Functional Programming"],
@@ -187,6 +191,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-5",
+      glyph: "#!",
       title: "Server Vulnerability Tests",
       description: "Realization of CTF challenges and security audit via Burp Suite.",
       technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
@@ -196,6 +201,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
   fr: [
     {
       id: "proj-1",
+      glyph: "{ }",
       title: "JEB Platform",
       description: "Plateforme SaaS d'incubation de startups avec gestion de rôles, catalogue filtrable et interface bilingue.",
       technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
@@ -203,6 +209,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-2",
+      glyph: ">_",
       title: "Unix Shell Interpreter",
       description: "Conception complète d'un interpréteur de commande Unix (Minishell) en C respectant les standards POSIX.",
       technologies: ["C", "Unix", "Syscalls", "Process Management"],
@@ -210,6 +217,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-3",
+      glyph: "++",
       title: "Arcade Engine",
       description: "Architecture d'un moteur de jeu modulaire en C++ avec chargement dynamique de bibliothèques graphiques.",
       technologies: ["C++", "Design Patterns", "Shared Libraries"],
@@ -217,6 +225,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-4",
+      glyph: "λ",
       title: "Haskell Image Compressor",
       description: "Algorithme de compression d'image implémenté en programmation fonctionnelle pure.",
       technologies: ["Haskell", "Algorithms", "Functional Programming"],
@@ -224,6 +233,7 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     },
     {
       id: "proj-5",
+      glyph: "#!",
       title: "Server Vulnerability Tests",
       description: "Réalisation de challenges CTF et audit de sécurité via Burp Suite.",
       technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
@@ -231,6 +241,11 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
     }
   ]
 };
+
+// Technologies shown in the scrolling band of the hero (all drawn from the skills and projects above).
+export const STACK: string[] = [
+  "React", "Next.js", "TypeScript", "Tailwind CSS", "C", "C++", "Haskell", "Python", "Unix / Linux", "Burp Suite", "CTF",
+];
 
 export const SOCIALS: SocialLink[] = [
   { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla-148087303", icon: "linkedin" },
