@@ -18,7 +18,7 @@ export const PROFILE = {
       Profile: Master of Science (M1) student at EPITECH International, specialising in software development. Experienced with React, Next.js and TypeScript, builds dynamic interfaces and complete web applications connected to REST APIs. Autonomous and comfortable in agile environments.
 
       Professional experience:
-      - Web Developer Intern, NovaTech Vision, Paris (April 2026 - July 2026): design and development of web applications within a technical team; front-end and back-end feature integration, code reviews and application testing.
+      - Web Developer Intern, NovaTech Vision (April 2026 - July 2026): design and development of web applications within a technical team; front-end and back-end feature integration, code reviews and application testing.
       - Web & Mobile Developer, CMarket (July 2024 - November 2024): development of a mobile application and contribution to an e-commerce web platform; worked in a multidisciplinary team turning business needs into technical features.
 
       Academic & Full Stack projects:
@@ -28,11 +28,11 @@ export const PROFILE = {
 
       Education:
       - Master of Science (M1) in Computer Science, EPITECH International, Paris (September 2026 - June 2028).
-      - Bachelor in Computer Science Expertise, EPITECH, Paris (September 2023 - August 2026).
+      - Bachelor in Computer Science Expertise, EPITECH (September 2023 - August 2026).
 
       Technical skills:
       - Front-end: React, Next.js, TypeScript, dynamic routing, responsive design, state management (custom hooks, useMemo), accessibility.
-      - Back-end & API: Node.js, REST APIs, databases (PostgreSQL / MongoDB), Elixir / Phoenix.
+      - Back-end & API: Node.js, REST APIs, databases (PostgreSQL), Elixir / Phoenix.
       - Tools & collaboration: Git / GitHub, Vercel, Render, code reviews, AI tools for development (Copilot, Antigravity, Claude).
       - Other languages: Python, C, C++, Haskell.
 
@@ -53,7 +53,7 @@ export const PROFILE = {
       Profil : étudiant en Master of Science (M1) à EPITECH International, spécialisé en développement logiciel. Expérimenté sur React, Next.js et TypeScript, il conçoit des interfaces dynamiques et des applications web complètes en lien avec des API REST. Autonome et à l'aise dans des environnements agiles.
 
       Expériences professionnelles :
-      - Stagiaire Développeur Web, NovaTech Vision, Paris (avril 2026 - juillet 2026) : conception et développement d'applications web au sein d'une équipe technique ; intégration de fonctionnalités front-end et back-end, revues de code et tests applicatifs.
+      - Stagiaire Développeur Web, NovaTech Vision (avril 2026 - juillet 2026) : conception et développement d'applications web au sein d'une équipe technique ; intégration de fonctionnalités front-end et back-end, revues de code et tests applicatifs.
       - Développeur Web & Mobile, CMarket (juillet 2024 - novembre 2024) : développement d'une application mobile et participation à une plateforme web e-commerce ; travail en équipe multidisciplinaire pour traduire les besoins métiers en fonctionnalités techniques.
 
       Projets académiques & Full Stack :
@@ -63,11 +63,11 @@ export const PROFILE = {
 
       Formations :
       - Master of Science (M1) en Informatique, EPITECH International, Paris (septembre 2026 - juin 2028).
-      - Cycle Bachelor en Expertise Informatique, EPITECH, Paris (septembre 2023 - août 2026).
+      - Cycle Bachelor en Expertise Informatique, EPITECH (septembre 2023 - août 2026).
 
       Compétences techniques :
       - Front-end : React, Next.js, TypeScript, routing dynamique, design responsive, gestion d'état (hooks personnalisés, useMemo), accessibilité.
-      - Back-end & API : Node.js, API REST, bases de données (PostgreSQL / MongoDB), Elixir / Phoenix.
+      - Back-end & API : Node.js, API REST, bases de données (PostgreSQL), Elixir / Phoenix.
       - Outils & collaboration : Git / GitHub, Vercel, Render, revues de code, outils d'IA pour le développement (Copilot, Antigravity, Claude).
       - Autres langages : Python, C, C++, Haskell.
 
@@ -85,7 +85,7 @@ export const SKILLS: Skill[] = [
   { name: { en: "Responsive & accessibility", fr: "Responsive & accessibilité" }, category: "frontend", usedIn: ["proj-jeb"] },
   { name: { en: "Elixir / Phoenix", fr: "Elixir / Phoenix" }, category: "backend", usedIn: ["proj-time"] },
   { name: { en: "Node.js & REST APIs", fr: "Node.js & API REST" }, category: "backend", usedIn: [] },
-  { name: { en: "PostgreSQL / MongoDB", fr: "PostgreSQL / MongoDB" }, category: "backend", usedIn: [] },
+  { name: { en: "PostgreSQL", fr: "PostgreSQL" }, category: "backend", usedIn: [] },
   { name: { en: "Git / GitHub", fr: "Git / GitHub" }, category: "tools", usedIn: [] },
   { name: { en: "Vercel / Render", fr: "Vercel / Render" }, category: "tools", usedIn: [] },
   { name: { en: "Code reviews & AI tools", fr: "Revues de code & outils IA" }, category: "tools", usedIn: [] },
@@ -110,7 +110,6 @@ export const EXPERIENCE: Record<'en' | 'fr', ExperienceItem[]> = {
       title: "Web Developer Intern",
       company: "NovaTech Vision",
       period: "Apr. 2026 - July 2026",
-      location: "Paris, France",
       type: "work",
       description: [
         "Design and development of web applications within a technical team.",
@@ -134,7 +133,6 @@ export const EXPERIENCE: Record<'en' | 'fr', ExperienceItem[]> = {
       title: "Bachelor in Computer Science Expertise",
       company: "EPITECH",
       period: "Sept. 2023 - Aug. 2026",
-      location: "Paris, France",
       type: "education",
       description: ["Project-based learning: C, C++, Haskell, then web and full stack development."]
     }
@@ -154,7 +152,6 @@ export const EXPERIENCE: Record<'en' | 'fr', ExperienceItem[]> = {
       title: "Stagiaire Développeur Web",
       company: "NovaTech Vision",
       period: "Avr. 2026 - juil. 2026",
-      location: "Paris, France",
       type: "work",
       description: [
         "Conception et développement d'applications web au sein d'une équipe technique.",
@@ -178,7 +175,6 @@ export const EXPERIENCE: Record<'en' | 'fr', ExperienceItem[]> = {
       title: "Cycle Bachelor en Expertise Informatique",
       company: "EPITECH",
       period: "Sept. 2023 - août 2026",
-      location: "Paris, France",
       type: "education",
       description: ["Pédagogie par projets : C, C++, Haskell, puis développement web et Full Stack."]
     }
@@ -274,11 +270,11 @@ export const PROJECTS: Record<'en' | 'fr', Project[]> = {
 
 // Technologies shown in the crossing ribbons (all taken from the CV's skills).
 export const STACK: string[] = [
-  "React", "Next.js", "TypeScript", "Node.js", "Elixir", "Phoenix", "PostgreSQL", "MongoDB", "Git", "Vercel", "Python", "C++", "Haskell",
+  "React", "Next.js", "TypeScript", "Node.js", "Elixir", "Phoenix", "PostgreSQL", "Git", "Vercel", "Python", "C++", "Haskell",
 ];
 
 export const SOCIALS: SocialLink[] = [
-  { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla-148087303", icon: "linkedin" },
+  { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla", icon: "linkedin" },
   { platform: "GitHub", url: "https://github.com/feller-agla", icon: "github" },
   { platform: "Email", url: "mailto:albericagla@yahoo.com", icon: "mail" }
 ];

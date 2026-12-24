@@ -44,10 +44,12 @@ const Experience: React.FC = () => {
                   <h3 className="mt-4 font-display text-2xl font-bold text-cream">{item.title}</h3>
                   <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cream/80">
                     <span className="font-medium text-accent">{item.company}</span>
-                    <span className="inline-flex items-center gap-1 text-sand-dim">
-                      <MapPin size={13} />
-                      {item.location}
-                    </span>
+                    {item.location && (
+                      <span className="inline-flex items-center gap-1 text-sand-dim">
+                        <MapPin size={13} />
+                        {item.location}
+                      </span>
+                    )}
                   </p>
 
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sand">
