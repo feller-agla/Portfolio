@@ -209,14 +209,12 @@ body {
 @keyframes grow { from { transform: scaleX(0); } }
 
 /* ---------- About ---------- */
-.portrait-card { background: var(--color-accent); }
-.portrait-card::before { background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), rgb(242 233 220 / 0.35), transparent 70%); }
 .portrait {
-  transform: translateX(calc(-50% + var(--tx, 0) * 14px)) translateY(calc(8px + var(--ty, 0) * 6px)) scale(1.02);
-  transform-origin: 50% 100%;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  object-position: 50% 20%;
+  transform: scale(1.04) translate(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -8px));
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.portrait-card:hover .portrait { transform: translateX(calc(-50% + var(--tx, 0) * 22px)) translateY(8px) scale(1.07); }
+.portrait-card:hover .portrait { transform: scale(1.1) translate(calc(var(--tx, 0) * -14px), calc(var(--ty, 0) * -14px)); }
 
 .type-line {
   display: block;

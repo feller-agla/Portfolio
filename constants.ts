@@ -1,156 +1,186 @@
 import { ExperienceItem, Project, Skill, SocialLink } from './types';
 
+// Content source: CV "CV_Pro_Albéric Feller Junior_Agla.pdf" (December 2026).
+
 export const PROFILE = {
   name: "Feller AGLA",
   email: "albericagla@yahoo.com",
   phone: "07 46 13 86 48",
-  location: "Cotonou, Benin",
+  location: "Gagny, Île-de-France",
   en: {
-    title: "Bachelor in Computer Science Expertise",
-    subtitle: "Cybersecurity Enthusiast & Full Stack Developer",
-    bio: "Passionate about cybersecurity, I possess deep knowledge in C, C++, Haskell, and Python programming languages. I combine system expertise with modern web development mastery (React/Next.js) to create robust and secure solutions.",
+    title: "MSc (M1) student at EPITECH International, specialising in software development",
+    subtitle: "Full Stack Developer",
+    bio: "Master of Science student at EPITECH, I build dynamic interfaces and complete web applications with React, Next.js and TypeScript, wired to REST APIs. Autonomous and at ease in agile teams, I am looking for a work-study internship as a Full Stack developer.",
     cvText: `
-      Feller AGLA. Bachelor in Computer Science Expertise.
-      Email: albericagla@yahoo.com. Phone: 07 46 13 86 48. Address: Rue 2164, Cotonou.
-      
-      Profile: Passionate about cybersecurity, I possess knowledge in C, C++, Haskell, and Python programming languages. I am looking for an academic internship.
-      
+      Albéric Feller Junior AGLA ("Feller AGLA"). Looking for a work-study internship as a Full Stack Developer.
+      Email: albericagla@yahoo.com. Phone: 07 46 13 86 48. Based in Gagny (93220), Île-de-France. Remote or on-site.
+
+      Profile: Master of Science (M1) student at EPITECH International, specialising in software development. Experienced with React, Next.js and TypeScript, builds dynamic interfaces and complete web applications connected to REST APIs. Autonomous and comfortable in agile environments.
+
+      Professional experience:
+      - Web Developer Intern, NovaTech Vision, Paris (April 2026 - July 2026): design and development of web applications within a technical team; front-end and back-end feature integration, code reviews and application testing.
+      - Web & Mobile Developer, CMarket (July 2024 - November 2024): development of a mobile application and contribution to an e-commerce web platform; worked in a multidisciplinary team turning business needs into technical features.
+
+      Academic & Full Stack projects:
+      - JEB Incubator Platform, EPITECH (September 2025): complete interface of an incubation platform in Next.js / TypeScript; filterable startup catalogue, dynamic pages (news, opportunities, profiles), file-system routing and parameterised routes; reusable components, strictly typed entities (startups, events, users), client-side authentication with roles, bilingual FR/EN.
+      - TIME MANAGER back-end application, EPITECH (September 2026 - November 2026): complete back-end API in Elixir / Phoenix, user management and data persistence.
+      - Earlier EPITECH projects: Unix shell in C, Arcade engine in C++, image compressor in Haskell.
+
       Education:
-      - Bachelor Cycle (3rd year), EPITECH BENIN Cotonou (Since Sept 2023)
-      - Baccalaureate series D, CPEG Notre-Dame de Laurette (2022-2023)
-      
-      Experience:
-      - JEB Startup Incubation Platform (Sept 2025, Academic Project): UI/UX, Next.js, Routing, Auth, Bilingual support.
-      - Web and Mobile Development at CMarket (July 2024 - Nov 2024): Mobile app dev, e-commerce, multidisciplinary team.
-      
-      Skills:
-      - UI SaaS: Next.js + TS, reusable components, responsive, accessibility.
-      - State Management: Custom hooks, useMemo.
-      - TypeScript: Typed entities, props security.
-      - React/Next.js: File-system routing, dynamic pages.
-      - Cybersecurity: Cybersecurity Training at IronSecur, CTF challenges, Burp Suite.
-      - Programming: Haskell (Image compressor, Pandoc recode), C++ (Arcade project), C (Unix shell).
-      
+      - Master of Science (M1) in Computer Science, EPITECH International, Paris (September 2026 - June 2028).
+      - Bachelor in Computer Science Expertise, EPITECH, Paris (September 2023 - August 2026).
+
+      Technical skills:
+      - Front-end: React, Next.js, TypeScript, dynamic routing, responsive design, state management (custom hooks, useMemo), accessibility.
+      - Back-end & API: Node.js, REST APIs, databases (PostgreSQL / MongoDB), Elixir / Phoenix.
+      - Tools & collaboration: Git / GitHub, Vercel, Render, code reviews, AI tools for development (Copilot, Antigravity, Claude).
+      - Other languages: Python, C, C++, Haskell.
+
       Languages: French, English.
-      Soft Skills: Sociability, Team spirit, Kindness.
-      Interests: Dance, Music, Travel.
+      Strengths: sociability, team spirit, kindness.
+      Interests: dance, music, travel.
+      References: available on request.
     `
   },
   fr: {
-    title: "Bachelor en Expertise Informatique",
-    subtitle: "Passionné de Cybersécurité & Développeur Full Stack",
-    bio: "Passionné de cybersécurité, je possède des connaissances approfondies en langages de programmation C, C++, Haskell et Python. Je combine une expertise système avec une maîtrise du développement web moderne (React/Next.js) pour créer des solutions robustes et sécurisées.",
+    title: "Étudiant en Master of Science (M1) à EPITECH International, spécialisé en développement logiciel",
+    subtitle: "Développeur Full Stack",
+    bio: "Étudiant en Master of Science à EPITECH, je conçois des interfaces dynamiques et des applications web complètes avec React, Next.js et TypeScript, en lien avec des API REST. Autonome et à l'aise en équipe agile, je recherche un stage alterné de développeur Full Stack.",
     cvText: `
-      Feller AGLA. Bachelor en expertise informatique.
-      Email: albericagla@yahoo.com. Phone: 07 46 13 86 48. Address: Rue 2164, Cotonou.
-      
-      Profil: Passionné de cybersécurité je possède des connaissances en langages de programmation C, C++, Haskell et Python. Je souhaite faire mon stage académique au sein de votre entreprise.
-      
-      Formation:
-      - Cycle Bachelor (3ème année), EPITECH BENIN Cotonou (Depuis sept 2023)
-      - Baccalauréat série D, CPEG Notre-Dame de Laurette (2022-2023)
-      
-      Expérience:
-      - JEB Startup Incubation Platform (Sept 2025, Projet Académique): UI/UX, Next.js, Routing, Auth, Support bilingue.
-      - Développement web et mobile chez CMarket (Juillet 2024 - Nov 2024): Dev app mobile, e-commerce, équipe multidisciplinaire.
-      
-      Compétences:
-      - UI SaaS: Next.js + TS, composants réutilisables, responsive, accessibilité.
-      - Gestion d'état: Custom hooks, useMemo.
-      - TypeScript: Entités typées, sécurité des props.
-      - React/Next.js: Routage système de fichiers, pages dynamiques.
-      - Cybersécurité: Formation IronSecur, challenges CTF, Burp Suite.
-      - Programmation: Haskell (Compresseur d'image, Pandoc recode), C++ (Projet Arcade), C (Unix shell).
-      
-      Langues: Français, Anglais.
-      Soft Skills: Sociabilité, Esprit d'équipe, Bienveillance.
-      Intérêts: Danse, Musique, Voyage.
+      Albéric Feller Junior AGLA (« Feller AGLA »). Recherche un stage alterné de Développeur Full Stack.
+      Email : albericagla@yahoo.com. Téléphone : 07 46 13 86 48. Basé à Gagny (93220), Île-de-France. Télétravail ou présentiel.
+
+      Profil : étudiant en Master of Science (M1) à EPITECH International, spécialisé en développement logiciel. Expérimenté sur React, Next.js et TypeScript, il conçoit des interfaces dynamiques et des applications web complètes en lien avec des API REST. Autonome et à l'aise dans des environnements agiles.
+
+      Expériences professionnelles :
+      - Stagiaire Développeur Web, NovaTech Vision, Paris (avril 2026 - juillet 2026) : conception et développement d'applications web au sein d'une équipe technique ; intégration de fonctionnalités front-end et back-end, revues de code et tests applicatifs.
+      - Développeur Web & Mobile, CMarket (juillet 2024 - novembre 2024) : développement d'une application mobile et participation à une plateforme web e-commerce ; travail en équipe multidisciplinaire pour traduire les besoins métiers en fonctionnalités techniques.
+
+      Projets académiques & Full Stack :
+      - Plateforme JEB Incubateur, EPITECH (septembre 2025) : interface complète d'une plateforme d'incubation en Next.js / TypeScript ; catalogue de startups filtrable, pages dynamiques (news, opportunités, profils), routage file-system et routes paramétrées ; composants réutilisables, typage strict des entités (startups, events, users), authentification côté client avec gestion des rôles, support bilingue FR/EN.
+      - Application backend TIME MANAGER, EPITECH (septembre 2026 - novembre 2026) : API back-end complète en Elixir / Phoenix, gestion des utilisateurs et persistance des données.
+      - Projets EPITECH antérieurs : shell Unix en C, moteur Arcade en C++, compresseur d'images en Haskell.
+
+      Formations :
+      - Master of Science (M1) en Informatique, EPITECH International, Paris (septembre 2026 - juin 2028).
+      - Cycle Bachelor en Expertise Informatique, EPITECH, Paris (septembre 2023 - août 2026).
+
+      Compétences techniques :
+      - Front-end : React, Next.js, TypeScript, routing dynamique, design responsive, gestion d'état (hooks personnalisés, useMemo), accessibilité.
+      - Back-end & API : Node.js, API REST, bases de données (PostgreSQL / MongoDB), Elixir / Phoenix.
+      - Outils & collaboration : Git / GitHub, Vercel, Render, revues de code, outils d'IA pour le développement (Copilot, Antigravity, Claude).
+      - Autres langages : Python, C, C++, Haskell.
+
+      Langues : français, anglais.
+      Atouts : sociabilité, esprit d'équipe, bienveillance.
+      Centres d'intérêt : danse, musique, voyage.
+      Références : disponibles sur demande.
     `
   }
 };
 
 export const SKILLS: Skill[] = [
-  { name: "React & Next.js", category: "frontend", usedIn: ["proj-1"] },
-  { name: "TypeScript", category: "frontend", usedIn: ["proj-1"] },
-  { name: "Tailwind CSS", category: "frontend", usedIn: ["proj-1"] },
-  { name: "C & C++", category: "backend", usedIn: ["proj-2", "proj-3"] },
-  { name: "Haskell", category: "backend", usedIn: ["proj-4"] },
-  { name: "Python", category: "backend", usedIn: [] },
-  { name: "Cybersecurity (CTF/Burp)", category: "security", usedIn: ["proj-5"] },
-  { name: "Unix/Linux", category: "tools", usedIn: ["proj-2"] },
+  { name: { en: "React & Next.js", fr: "React & Next.js" }, category: "frontend", usedIn: ["proj-jeb"] },
+  { name: { en: "TypeScript", fr: "TypeScript" }, category: "frontend", usedIn: ["proj-jeb"] },
+  { name: { en: "Responsive & accessibility", fr: "Responsive & accessibilité" }, category: "frontend", usedIn: ["proj-jeb"] },
+  { name: { en: "Elixir / Phoenix", fr: "Elixir / Phoenix" }, category: "backend", usedIn: ["proj-time"] },
+  { name: { en: "Node.js & REST APIs", fr: "Node.js & API REST" }, category: "backend", usedIn: [] },
+  { name: { en: "PostgreSQL / MongoDB", fr: "PostgreSQL / MongoDB" }, category: "backend", usedIn: [] },
+  { name: { en: "Git / GitHub", fr: "Git / GitHub" }, category: "tools", usedIn: [] },
+  { name: { en: "Vercel / Render", fr: "Vercel / Render" }, category: "tools", usedIn: [] },
+  { name: { en: "Code reviews & AI tools", fr: "Revues de code & outils IA" }, category: "tools", usedIn: [] },
+  { name: { en: "C / C++", fr: "C / C++" }, category: "languages", usedIn: ["proj-shell", "proj-arcade"] },
+  { name: { en: "Haskell", fr: "Haskell" }, category: "languages", usedIn: ["proj-haskell"] },
+  { name: { en: "Python", fr: "Python" }, category: "languages", usedIn: [] },
 ];
 
-export const EXPERIENCE = {
+export const EXPERIENCE: Record<'en' | 'fr', ExperienceItem[]> = {
   en: [
     {
-      id: "exp-1",
-      title: "Web and Mobile Development",
-      company: "CMarket",
-      period: "July 2024 - November 2024",
-      location: "Cotonou, Benin",
-      type: "work",
-      description: [
-        "Development of a mobile application for an e-commerce company.",
-        "Collaboration with a multidisciplinary team for the design and implementation of a web development project."
-      ]
-    },
-    {
-      id: "exp-2",
-      title: "JEB Startup Incubation Platform",
-      company: "Epitech Academic Project",
-      period: "September 2025 (Projected)",
-      location: "Cotonou, Benin",
-      type: "work",
-      description: [
-        "Development of the interface for an incubation platform.",
-        "Filterable startup catalog, dynamic pages, purple gradient design system.",
-        "Next.js routing, client-side authentication (roles) and bilingual FR/EN support."
-      ]
-    },
-    {
-      id: "edu-1",
-      title: "Bachelor Cycle (3rd year)",
-      company: "EPITECH BENIN",
-      period: "Since September 2023",
-      location: "Cotonou",
+      id: "edu-msc",
+      title: "Master of Science (M1) in Computer Science",
+      company: "EPITECH International",
+      period: "Sept. 2026 - June 2028",
+      location: "Paris, France",
       type: "education",
-      description: ["Computer Science Expertise", "Project-based learning"]
+      description: ["Specialisation in software development.", "Looking for a work-study internship alongside the programme."]
+    },
+    {
+      id: "exp-novatech",
+      title: "Web Developer Intern",
+      company: "NovaTech Vision",
+      period: "Apr. 2026 - July 2026",
+      location: "Paris, France",
+      type: "work",
+      description: [
+        "Design and development of web applications within a technical team.",
+        "Front-end and back-end feature integration, code reviews and application testing."
+      ]
+    },
+    {
+      id: "exp-cmarket",
+      title: "Web & Mobile Developer",
+      company: "CMarket",
+      period: "July 2024 - Nov. 2024",
+      location: "Cotonou, Benin",
+      type: "work",
+      description: [
+        "Development of a mobile application and contribution to an e-commerce web platform.",
+        "Worked in a multidisciplinary team to turn business needs into technical features."
+      ]
+    },
+    {
+      id: "edu-bachelor",
+      title: "Bachelor in Computer Science Expertise",
+      company: "EPITECH",
+      period: "Sept. 2023 - Aug. 2026",
+      location: "Paris, France",
+      type: "education",
+      description: ["Project-based learning: C, C++, Haskell, then web and full stack development."]
     }
   ],
   fr: [
     {
-      id: "exp-1",
-      title: "Développement Web et Mobile",
-      company: "CMarket",
-      period: "Juillet 2024 - Novembre 2024",
-      location: "Cotonou, Bénin",
-      type: "work",
-      description: [
-        "Développement d'une application mobile pour une entreprise de e-commerce.",
-        "Collaboration avec une équipe multidisciplinaire pour la conception et la mise en place d'un projet de développement web."
-      ]
-    },
-    {
-      id: "exp-2",
-      title: "JEB Startup Incubation Platform",
-      company: "Projet Académique Epitech",
-      period: "Septembre 2025 (Projeté)",
-      location: "Cotonou, Bénin",
-      type: "work",
-      description: [
-        "Développement de l’interface d’une plateforme d’incubation.",
-        "Catalogue de startups filtrable, pages dynamiques, design system violet dégradé.",
-        "Routage Next.js, authentification côté client (rôles) et support bilingue FR/EN."
-      ]
-    },
-    {
-      id: "edu-1",
-      title: "Cycle Bachelor (3ème année)",
-      company: "EPITECH BENIN",
-      period: "Depuis septembre 2023",
-      location: "Cotonou",
+      id: "edu-msc",
+      title: "Master of Science (M1) en Informatique",
+      company: "EPITECH International",
+      period: "Sept. 2026 - juin 2028",
+      location: "Paris, France",
       type: "education",
-      description: ["Expertise informatique", "Pédagogie par projets"]
+      description: ["Spécialisation en développement logiciel.", "Recherche d'un stage alterné en parallèle du cursus."]
+    },
+    {
+      id: "exp-novatech",
+      title: "Stagiaire Développeur Web",
+      company: "NovaTech Vision",
+      period: "Avr. 2026 - juil. 2026",
+      location: "Paris, France",
+      type: "work",
+      description: [
+        "Conception et développement d'applications web au sein d'une équipe technique.",
+        "Intégration de fonctionnalités front-end et back-end, revues de code et participation aux tests applicatifs."
+      ]
+    },
+    {
+      id: "exp-cmarket",
+      title: "Développeur Web & Mobile",
+      company: "CMarket",
+      period: "Juil. 2024 - nov. 2024",
+      location: "Cotonou, Bénin",
+      type: "work",
+      description: [
+        "Développement d'une application mobile et participation à la mise en place d'une plateforme web e-commerce.",
+        "Collaboration au sein d'une équipe multidisciplinaire pour traduire les besoins métiers en fonctionnalités techniques."
+      ]
+    },
+    {
+      id: "edu-bachelor",
+      title: "Cycle Bachelor en Expertise Informatique",
+      company: "EPITECH",
+      period: "Sept. 2023 - août 2026",
+      location: "Paris, France",
+      type: "education",
+      description: ["Pédagogie par projets : C, C++, Haskell, puis développement web et Full Stack."]
     }
   ]
 };
@@ -158,97 +188,97 @@ export const EXPERIENCE = {
 export const PROJECTS: Record<'en' | 'fr', Project[]> = {
   en: [
     {
-      id: "proj-1",
+      id: "proj-jeb",
       glyph: "{ }",
-      title: "JEB Platform",
-      description: "SaaS startup incubation platform with role management, filterable catalog, and bilingual interface.",
-      technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
+      title: "JEB Incubator Platform",
+      description: "Complete interface of a startup incubation platform: filterable catalogue, dynamic pages (news, opportunities, profiles), client-side auth with roles and bilingual FR/EN support.",
+      technologies: ["Next.js", "TypeScript", "File-system routing", "Auth & roles"],
       type: "web"
     },
     {
-      id: "proj-2",
+      id: "proj-time",
+      glyph: "|>",
+      title: "Time Manager",
+      description: "Complete back-end API: user management and data persistence.",
+      technologies: ["Elixir", "Phoenix", "REST API"],
+      type: "api"
+    },
+    {
+      id: "proj-shell",
       glyph: ">_",
-      title: "Unix Shell Interpreter",
-      description: "Complete design of a Unix command interpreter (Minishell) in C respecting POSIX standards.",
-      technologies: ["C", "Unix", "Syscalls", "Process Management"],
+      title: "Unix Shell",
+      description: "A Unix command interpreter written in C, following POSIX behaviour.",
+      technologies: ["C", "Unix", "Syscalls", "Processes"],
       type: "system"
     },
     {
-      id: "proj-3",
+      id: "proj-arcade",
       glyph: "++",
       title: "Arcade Engine",
-      description: "Architecture of a modular game engine in C++ with dynamic loading of graphics libraries.",
-      technologies: ["C++", "Design Patterns", "Shared Libraries"],
+      description: "Modular game engine in C++ with graphics libraries loaded at runtime.",
+      technologies: ["C++", "Design patterns", "Shared libraries"],
       type: "system"
     },
     {
-      id: "proj-4",
+      id: "proj-haskell",
       glyph: "λ",
-      title: "Haskell Image Compressor",
-      description: "Image compression algorithm implemented in pure functional programming.",
-      technologies: ["Haskell", "Algorithms", "Functional Programming"],
+      title: "Image Compressor",
+      description: "Image compression algorithm written in pure functional programming.",
+      technologies: ["Haskell", "Algorithms", "Functional programming"],
       type: "system"
-    },
-    {
-      id: "proj-5",
-      glyph: "#!",
-      title: "Server Vulnerability Tests",
-      description: "Realization of CTF challenges and security audit via Burp Suite.",
-      technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
-      type: "security"
     }
   ],
   fr: [
     {
-      id: "proj-1",
+      id: "proj-jeb",
       glyph: "{ }",
-      title: "JEB Platform",
-      description: "Plateforme SaaS d'incubation de startups avec gestion de rôles, catalogue filtrable et interface bilingue.",
-      technologies: ["Next.js", "TypeScript", "Tailwind", "Auth"],
+      title: "Plateforme JEB Incubateur",
+      description: "Interface complète d'une plateforme d'incubation de startups : catalogue filtrable, pages dynamiques (news, opportunités, profils), authentification avec gestion des rôles et support bilingue FR/EN.",
+      technologies: ["Next.js", "TypeScript", "Routage file-system", "Auth & rôles"],
       type: "web"
     },
     {
-      id: "proj-2",
+      id: "proj-time",
+      glyph: "|>",
+      title: "Time Manager",
+      description: "API back-end complète : gestion des utilisateurs et persistance des données.",
+      technologies: ["Elixir", "Phoenix", "API REST"],
+      type: "api"
+    },
+    {
+      id: "proj-shell",
       glyph: ">_",
-      title: "Unix Shell Interpreter",
-      description: "Conception complète d'un interpréteur de commande Unix (Minishell) en C respectant les standards POSIX.",
-      technologies: ["C", "Unix", "Syscalls", "Process Management"],
+      title: "Shell Unix",
+      description: "Interpréteur de commandes Unix écrit en C, conforme au comportement POSIX.",
+      technologies: ["C", "Unix", "Appels système", "Processus"],
       type: "system"
     },
     {
-      id: "proj-3",
+      id: "proj-arcade",
       glyph: "++",
-      title: "Arcade Engine",
-      description: "Architecture d'un moteur de jeu modulaire en C++ avec chargement dynamique de bibliothèques graphiques.",
-      technologies: ["C++", "Design Patterns", "Shared Libraries"],
+      title: "Moteur Arcade",
+      description: "Moteur de jeu modulaire en C++ avec chargement dynamique des bibliothèques graphiques.",
+      technologies: ["C++", "Design patterns", "Bibliothèques partagées"],
       type: "system"
     },
     {
-      id: "proj-4",
+      id: "proj-haskell",
       glyph: "λ",
-      title: "Haskell Image Compressor",
-      description: "Algorithme de compression d'image implémenté en programmation fonctionnelle pure.",
-      technologies: ["Haskell", "Algorithms", "Functional Programming"],
+      title: "Compresseur d'images",
+      description: "Algorithme de compression d'images en programmation fonctionnelle pure.",
+      technologies: ["Haskell", "Algorithmes", "Programmation fonctionnelle"],
       type: "system"
-    },
-    {
-      id: "proj-5",
-      glyph: "#!",
-      title: "Server Vulnerability Tests",
-      description: "Réalisation de challenges CTF et audit de sécurité via Burp Suite.",
-      technologies: ["Burp Suite", "Network Security", "Penetration Testing"],
-      type: "security"
     }
   ]
 };
 
-// Technologies shown in the scrolling band of the hero (all drawn from the skills and projects above).
+// Technologies shown in the crossing ribbons (all taken from the CV's skills).
 export const STACK: string[] = [
-  "React", "Next.js", "TypeScript", "Tailwind CSS", "C", "C++", "Haskell", "Python", "Unix / Linux", "Burp Suite", "CTF",
+  "React", "Next.js", "TypeScript", "Node.js", "Elixir", "Phoenix", "PostgreSQL", "MongoDB", "Git", "Vercel", "Python", "C++", "Haskell",
 ];
 
 export const SOCIALS: SocialLink[] = [
   { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla-148087303", icon: "linkedin" },
-  { platform: "GitHub", url: "https://github.com/felleragla", icon: "github" },
+  { platform: "GitHub", url: "https://github.com/feller-agla", icon: "github" },
   { platform: "Email", url: "mailto:albericagla@yahoo.com", icon: "mail" }
 ];

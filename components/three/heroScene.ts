@@ -3,7 +3,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 /*
- * Floating 3D symbols behind the hero name, one per craft: padlock (security), >_ (shell),
+ * Floating 3D symbols behind the hero name, one per craft: padlock (secure code), >_ (shell),
  * lambda (Haskell), ++ (C++) and braces (web). They drift, dodge the cursor and fly apart on scroll.
  */
 

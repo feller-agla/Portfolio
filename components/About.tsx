@@ -8,10 +8,10 @@ import Ribbons from './ui/Ribbons';
 import ScrollWords from './ui/ScrollWords';
 import SectionHeading from './ui/SectionHeading';
 
-/** Current time in Cotonou (UTC+1), refreshed every 20 seconds. */
-const useCotonouTime = (locale: string): string => {
+/** Current time in Paris, refreshed every 20 seconds. */
+const useParisTime = (locale: string): string => {
   const format = () =>
-    new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }).format(new Date());
+    new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(new Date());
   const [time, setTime] = useState(format);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const useCotonouTime = (locale: string): string => {
 const About: React.FC = () => {
   const { t, language } = useLanguage();
   const profile = PROFILE[language];
-  const time = useCotonouTime(language);
+  const time = useParisTime(language);
 
   // Each line types itself once the card is revealed; `wait` is the delay in ms.
   const terminal = [
@@ -53,20 +53,18 @@ const About: React.FC = () => {
           />
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
-            {/* Portrait: the cut-out moves against the panel with the cursor */}
+            {/* Portrait: the photo drifts slightly with the cursor inside the card */}
             <BentoCard className="portrait-card min-h-[30rem] md:row-span-2 lg:col-span-5">
-              <span aria-hidden="true" className="absolute inset-x-0 top-5 text-center font-display text-[7rem] font-bold uppercase leading-none tracking-tight text-ink/20">
-                Feller
-              </span>
               <img
-                src="/feller-cutout.webp"
+                src="/feller.webp"
                 alt={PROFILE.name}
-                width={720}
-                height={1092}
+                width={1000}
+                height={1000}
                 loading="lazy"
-                className="portrait absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none"
+                className="portrait absolute inset-0 h-full w-full object-cover"
               />
-              <p className="absolute bottom-5 left-5 rounded-full bg-ink px-4 py-2 text-sm text-cream">{t.hero.school}</p>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
+              <p className="absolute bottom-5 left-5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink">{t.hero.school}</p>
             </BentoCard>
 
             {/* Terminal */}
@@ -100,7 +98,7 @@ const About: React.FC = () => {
               </div>
               <div>
                 <p className="font-display text-5xl font-bold tabular-nums text-cream">{time}</p>
-                <p className="mt-1 text-sm text-sand">{t.hero.localTime}, UTC+1</p>
+                <p className="mt-1 text-sm text-sand">{t.hero.localTime}, Paris</p>
               </div>
             </BentoCard>
 

@@ -11,9 +11,9 @@ const Skills: React.FC = () => {
 
   const groups: { category: Skill['category']; label: string; glyph: string; span: string }[] = [
     { category: 'frontend', label: t.skills.categories.frontend, glyph: '{}', span: 'lg:col-span-6' },
-    { category: 'backend', label: t.skills.categories.backend, glyph: 'λ', span: 'lg:col-span-6' },
-    { category: 'security', label: t.skills.categories.security, glyph: '#', span: 'lg:col-span-7' },
-    { category: 'tools', label: t.skills.categories.others, glyph: '>_', span: 'lg:col-span-5' },
+    { category: 'backend', label: t.skills.categories.backend, glyph: '|>', span: 'lg:col-span-6' },
+    { category: 'tools', label: t.skills.categories.tools, glyph: '>_', span: 'lg:col-span-7' },
+    { category: 'languages', label: t.skills.categories.languages, glyph: 'λ', span: 'lg:col-span-5' },
   ];
 
   return (
@@ -28,8 +28,8 @@ const Skills: React.FC = () => {
               <h3 className="relative text-base text-sand">{label}</h3>
               <ul className="relative mt-6 space-y-5">
                 {SKILLS.filter((skill) => skill.category === category).map((skill) => (
-                  <li key={skill.name}>
-                    <p className="font-display text-2xl font-bold tracking-tight text-cream sm:text-4xl">{skill.name}</p>
+                  <li key={skill.name.en}>
+                    <p className="font-display text-2xl font-bold tracking-tight text-cream sm:text-4xl">{skill.name[language]}</p>
                     <div className="mt-2 flex flex-wrap gap-2 empty:hidden">
                       {PROJECTS[language]
                         .filter((project) => skill.usedIn.includes(project.id))

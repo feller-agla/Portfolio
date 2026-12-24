@@ -1,6 +1,6 @@
 export interface Skill {
-  name: string;
-  category: 'frontend' | 'backend' | 'security' | 'tools';
+  name: { en: string; fr: string };
+  category: 'frontend' | 'backend' | 'tools' | 'languages';
   /** Ids of the projects (see PROJECTS) where this skill was used. */
   usedIn: string[];
 }
@@ -26,7 +26,7 @@ export interface Project {
   repoUrl?: string;
   /** Live demo link. The "Demo" button is hidden when absent. */
   demoUrl?: string;
-  type: 'web' | 'security' | 'system';
+  type: 'web' | 'api' | 'system';
   /** Symbol shown in the hover preview when there is no imageUrl. */
   glyph: string;
 }

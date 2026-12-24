@@ -11,16 +11,16 @@ export const translations = {
     hero: {
       welcome: "Welcome to my portfolio",
       greeting: "Hello, I'm",
-      roles: ["Full Stack Developer", "Cybersecurity Enthusiast", "CTF Player", "Epitech Student"],
+      roles: ["Full Stack Developer", "React · Next.js · TypeScript", "MSc student at EPITECH", "Open to a work-study internship"],
       viewProjects: "View Projects",
       contactMe: "Contact Me",
       downloadCV: "Download CV",
-      available: "Open to an internship",
+      available: "Looking for a work-study internship",
       availableHint: "Available now",
       localTime: "Local time",
       stack: "Daily stack",
-      focus: "cybersecurity · web · systems",
-      school: "3rd-year Bachelor, Epitech Benin",
+      focus: "full stack · web · api",
+      school: "MSc (M1) student, EPITECH Paris",
       scroll: "Scroll",
     },
     about: {
@@ -34,15 +34,15 @@ export const translations = {
       categories: {
         frontend: "Web Development",
         backend: "System & Backend",
-        security: "Cybersecurity",
-        others: "Tools & Others"
+        tools: "Tools & Collaboration",
+        languages: "Other Languages"
       }
     },
     projects: {
       label: "projects",
       title: "Featured Projects",
       subtitle: "A selection of my recent work.",
-      types: { web: "Web", system: "System", security: "Security" },
+      types: { web: "Web", api: "Back-end", system: "System" },
     },
     experience: {
       label: "journey",
@@ -55,7 +55,7 @@ export const translations = {
       label: "contact",
       title: "Get In Touch",
       subtitle: "Let's work together",
-      pitch: "An internship, a project or just a question? My inbox is open.",
+      pitch: "A work-study internship, a project or a question? Remote or on-site, my inbox is open.",
       emailLabel: "Email",
       phoneLabel: "Phone",
       locationLabel: "Location",
@@ -96,16 +96,16 @@ export const translations = {
     hero: {
       welcome: "Bienvenue sur mon portfolio",
       greeting: "Bonjour, je suis",
-      roles: ["Développeur Full Stack", "Passionné de Cybersécurité", "Joueur de CTF", "Étudiant à Epitech"],
+      roles: ["Développeur Full Stack", "React · Next.js · TypeScript", "Étudiant en Master à EPITECH", "Ouvert à un stage alterné"],
       viewProjects: "Voir mes projets",
       contactMe: "Me contacter",
       downloadCV: "Télécharger CV",
-      available: "Ouvert à un stage",
+      available: "Recherche un stage alterné",
       availableHint: "Disponible maintenant",
       localTime: "Heure locale",
       stack: "Stack du quotidien",
-      focus: "cybersécurité · web · systèmes",
-      school: "Bachelor 3e année, Epitech Bénin",
+      focus: "full stack · web · api",
+      school: "Master of Science (M1), EPITECH Paris",
       scroll: "Défiler",
     },
     about: {
@@ -119,15 +119,15 @@ export const translations = {
       categories: {
         frontend: "Développement Web",
         backend: "Système & Backend",
-        security: "Cybersécurité",
-        others: "Outils & Autres"
+        tools: "Outils & Collaboration",
+        languages: "Autres langages"
       }
     },
     projects: {
       label: "projets",
       title: "Projets Phares",
       subtitle: "Une sélection de mes travaux récents.",
-      types: { web: "Web", system: "Système", security: "Sécurité" },
+      types: { web: "Web", api: "Back-end", system: "Système" },
     },
     experience: {
       label: "parcours",
@@ -140,7 +140,7 @@ export const translations = {
       label: "contact",
       title: "Me Contacter",
       subtitle: "Travaillons ensemble",
-      pitch: "Un stage, un projet ou une simple question ? Ma boîte mail est ouverte.",
+      pitch: "Un stage alterné, un projet ou une question ? En télétravail ou sur place, ma boîte mail est ouverte.",
       emailLabel: "Email",
       phoneLabel: "Téléphone",
       locationLabel: "Localisation",
