@@ -274,7 +274,7 @@ export const STACK: string[] = [
 ];
 
 export const SOCIALS: SocialLink[] = [
-  { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla-148087303", icon: "linkedin" },
+  { platform: "LinkedIn", url: "https://linkedin.com/in/feller-agla", icon: "linkedin" },
   { platform: "GitHub", url: "https://github.com/feller-agla", icon: "github" },
   { platform: "Email", url: "mailto:albericagla@yahoo.com", icon: "mail" }
 ];
