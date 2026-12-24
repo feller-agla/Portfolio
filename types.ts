@@ -10,7 +10,7 @@ export interface ExperienceItem {
   title: string;
   company: string;
   period: string;
-  location: string;
+  location?: string;
   description: string[];
   type: 'work' | 'education';
 }
